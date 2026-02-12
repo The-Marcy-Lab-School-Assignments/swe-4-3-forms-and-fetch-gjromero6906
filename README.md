@@ -1,6 +1,7 @@
 # Assignment 4.3 - PokéCatch (Vite + Fetch + Forms)
 
 **Table of Contents**
+
 - [Reminders](#reminders)
 - [Setup](#setup)
 - [Short Response](#short-response)
@@ -32,7 +33,7 @@ Be mindful of your AI usage on assignments. AI can be a great tool to help your 
 
 **<details><summary>Be Okay With Being "Provisionally Complete"</summary>**
 
-At Marcy, we will deem an assignment as "complete" if you satisfy the requirements listed below. 
+At Marcy, we will deem an assignment as "complete" if you satisfy the requirements listed below.
 
 However, we know many of you will feel the urge to hold off on submitting until your assignment feels 100% perfect. That drive for excellence is an asset!
 
@@ -85,6 +86,7 @@ When you are finished, create a pull request and tag your instructor for review.
 There are 6 short response questions for you to answer. Each one is worth 6 points (3 points for writing quality and 3 points for technical content).
 
 The questions assess your knowledge of:
+
 1. Promise Chaining
 2. Development Servers and CORS
 3. The `fetch` Response Object
@@ -95,6 +97,7 @@ The questions assess your knowledge of:
 ## Code
 
 ### The API
+
 For this assignment, you will use this `/pokemon/{id}` endpoint from the [PokeAPI](https://pokeapi.co/) API. Visit the website in the browser to read their documentation. The homepage has a section for you to test out this exact endpoint.
 
 Try the `pokemon/25` endpoint.
@@ -108,6 +111,7 @@ The `{id}` portion of the URL is called a **URL parameter** and it can be any va
 Your task is to build a small Vite app that fetches a **random Pokémon (ID 1–150)** from the PokéAPI and renders that Pokémon's data in a list. Then, create a form that lets the user "catch" the Pokémon by submitting its data to Formspree.
 
 You must use:
+
 - Vite development server
 - ES modules (`import` / `export`)
 - `fetch()` with `async` / `await`
@@ -116,15 +120,16 @@ You must use:
 
 CSS is not required for this project. Only functionality. Once you have completed the project's core functionality, you may style the project to your heart's content! But note that it will not contribute to your grade.
 
-* **Scoring Total:** 53 points
-  * **Part 1 Scoring Total:** 33 points
-  * **Part 2 Scoring Total:** 20 points
+- **Scoring Total:** 53 points
+  - **Part 1 Scoring Total:** 33 points
+  - **Part 2 Scoring Total:** 20 points
 
---- 
+---
 
 ### Part 1) Fetching Pokémon
 
 Your first task is to build a web application that:
+
 1. Randomly chooses an id between 1-150, fetches that Pokémon, and renders their data to the screen in a list of "Discovered Pokémon"
 2. Fetches a new random Pokémon when the user clicks on a button and adds their data to the list
 
@@ -132,9 +137,10 @@ By the end of this section, your project may look like this:
 
 <img src="./img/part-1-complete.png" alt="A button may be clicked to discover a new Pokémon which are shown in a list" style="border: 1px solid black;">
 
-See below for step-by-step instructions for completing this part of the assignment. Each checkbox represents a point that you can earn towards completing this assignment. 
+See below for step-by-step instructions for completing this part of the assignment. Each checkbox represents a point that you can earn towards completing this assignment.
 
 You will:
+
 1. Create the HTML structure
 2. Create a helper function for fetching a random Pokémon
 3. Create a helper function for rendering a Pokémon list item
@@ -143,7 +149,9 @@ You will:
 ---
 
 #### Step 1A: Write the HTML (4 points)
+
 In `index.html`, do the following:
+
 - [ ] Create an empty `p#error` element (a paragraph with the id "error") in the HTML body to display an **error** message.
 - [ ] Create an empty `p#success` element in the HTML body to display a **success** message.
 - [ ] Create a `button#discover-button` element in the HTML body that lets the user click on the button to "encounter" a new random Pokémon. Add appropriate text content.
@@ -154,20 +162,21 @@ You may, but are not required to, add additional structure and headings.
 ---
 
 #### Step 1B: Fetch A Random Pokémon (9 points)
+
 In `src/fetch-helpers.js`, do the following:
 
 - [ ] Create an async function called `getRandomPokemon()`. It should:
   - [ ] Pick a random ID between 1 and 150 (inclusive)
   - [ ] Fetch the Pokémon data using the API endpoint `https://pokeapi.co/api/v2/pokemon/{id}`
   - [ ] Look through the data and create an object `pokemonObj` with this structure:
-      ```js
-      { 
-         name: "bulbasaur", 
-         types: "grass, poison", 
-         sprite: "https://raw.githubusercontent.com/..." 
-      }
-      ```
-      Hint: What array methods can you use to get the types in this string?
+    ```js
+    {
+       name: "bulbasaur",
+       types: "grass, poison",
+       sprite: "https://raw.githubusercontent.com/..."
+    }
+    ```
+    Hint: What array methods can you use to get the types in this string?
   - [ ] Return an object `{ data: pokemonObj, error: null }` if the fetch succeeds
   - [ ] Return an object `{ data: null, error: error }` if the fetch fails
   - [ ] Use `try/catch`
@@ -179,9 +188,11 @@ In `src/fetch-helpers.js`, do the following:
 ---
 
 #### Step 1C: Render DOM Helpers (12 points)
+
 In `src/dom-helpers.js`, do the following:
 
 `renderPokemon()`:
+
 - [ ] Create a function called `renderPokemon(pokemonObj)`. It should:
   - [ ] Build a list item using DOM methods that contains:
     - [ ] Pokémon's name (e.g. "Bulbasaur")
@@ -191,10 +202,11 @@ In `src/dom-helpers.js`, do the following:
 - [ ] Export the function as a named export
 
 `renderError()` & `renderSuccess()`:
+
 - [ ] Create a function called `renderError(msg)`. It should:
-   - [ ] Update the text content of the error element
+  - [ ] Update the text content of the error element
 - [ ] Create a function called `renderSuccess(msg)`. It should:
-   - [ ] Update the text content of the success element
+  - [ ] Update the text content of the success element
 - [ ] Export both functions named exports
 
 ---
@@ -207,12 +219,12 @@ In `src/main.js`, do the following:
 - [ ] Create an async function called `getAndRenderPokemon()`. It should:
   - [ ] Fetch a random Pokemon to get the `data` or the `error`.
   - [ ] If the fetch failed (the error exists), clear the success message and show the returned `error`
-  - [ ] If the fetch was successful, use `renderPokemon()` to render the Pokémon data, 
+  - [ ] If the fetch was successful, use `renderPokemon()` to render the Pokémon data,
   - [ ] If the fetch was successful, show a success message `"{Pokemon} was discovered!"` and clear the error message
 - [ ] When the page loads, invoke `getAndRenderPokemon()`
 - [ ] Add an event listener to the button that invokes `getAndRenderPokemon()`
 
-***TIP: Test your error logic works by fudging the fetch URL.***
+**_TIP: Test your error logic works by fudging the fetch URL._**
 
 ---
 
@@ -222,6 +234,7 @@ Create a Formspree form called **"Discovered Pokemon"**. Copy your Formspree end
 
 ```
 https://formspree.io/f/YOUR_FORM_ID
+https://formspree.io/f/mojnjzyv
 ```
 
 Your task is to create a form that lets the user submit data about the Pokémon they encounter and “capture” them. They can also indicate whether or not
@@ -231,9 +244,10 @@ By the end of this section, your project may look like this:
 
 <img src="./img/part-2-complete.png" alt="A form allows the user to capture a Pokémon. A success message is shown" style="border: 1px solid black;">
 
-See below for step-by-step instructions for completing this part of the assignment. Each checkbox represents a point that you can earn towards completing this assignment. 
+See below for step-by-step instructions for completing this part of the assignment. Each checkbox represents a point that you can earn towards completing this assignment.
 
 You will:
+
 1. Create the HTML structure
 2. Create a helper function for posting a captured Pokémon
 3. Handle the form submission and connect the pieces
@@ -245,10 +259,10 @@ You will:
 In `index.html`, do the following:
 
 - [ ] Near the top of the page (inside `body`), add a form with the following fields: `name`, `types`, and `isFavorite`
-   - [ ] Each form field has a `label` and is wrapped in a `div`
-   - [ ] Each form field has a `name` attribute
-   - [ ] The form has a heading that describes the form's purpose
-   - [ ] The form has a button to "capture" the Pokémon.
+  - [ ] Each form field has a `label` and is wrapped in a `div`
+  - [ ] Each form field has a `name` attribute
+  - [ ] The form has a heading that describes the form's purpose
+  - [ ] The form has a button to "capture" the Pokémon.
 
 ---
 
@@ -257,19 +271,19 @@ In `index.html`, do the following:
 In `src/fetch-helpers.js`, do the following:
 
 - [ ] Create an async function called `postDiscoveredPokemon(formData)`. It should:
-   - [ ] Send a **POST** request to your Formspree endpoint
-   - [ ] Use `fetch()` with method: **"POST"**
-   - [ ] Send JSON in the request body (use `JSON.stringify`)
-   - [ ] Include headers for JSON:
-      ```js
-      headers: {
-         "Content-Type": "application/json",
-         "Accept": "application/json"
-      }
-      ```
-   - [ ] Use `try`/`catch`
-   - [ ] Return `{ data: responseData, error: null }` if successful
-   - [ ] Return `{ data: null, error: error }` if it fails
+  - [ ] Send a **POST** request to your Formspree endpoint
+  - [ ] Use `fetch()` with method: **"POST"**
+  - [ ] Send JSON in the request body (use `JSON.stringify`)
+  - [ ] Include headers for JSON:
+    ```js
+    headers: {
+       "Content-Type": "application/json",
+       "Accept": "application/json"
+    }
+    ```
+  - [ ] Use `try`/`catch`
+  - [ ] Return `{ data: responseData, error: null }` if successful
+  - [ ] Return `{ data: null, error: error }` if it fails
 - [ ] Export the function as a **named export**
 
 ---
@@ -280,18 +294,20 @@ In `src/main.js`, do the following:
 
 - [ ] Add an event listener to capture submissions to your form
 - [ ] Inside the handler:
-   - [ ] Call `event.preventDefault()`
-   - [ ] Extract the form data (you may use `FormData` or `form.elements`)
-   - [ ] Convert the `isFavorite` checkbox value to a **boolean**
-   - [ ] Call `postDiscoveredPokemon(formValues)`
-   - [ ] If the request succeeds, show a success message `"{name} has been captured!"` (use the existing success/error `p` elements)
-   - [ ] If it fails, show an error message `"Error: unable to capture Pokémon. Please try again later"` (use the existing success/error `p` elements)
-   - [ ] Reset the form after a successful submission
+  - [ ] Call `event.preventDefault()`
+  - [ ] Extract the form data (you may use `FormData` or `form.elements`)
+  - [ ] Convert the `isFavorite` checkbox value to a **boolean**
+  - [ ] Call `postDiscoveredPokemon(formValues)`
+  - [ ] If the request succeeds, show a success message `"{name} has been captured!"` (use the existing success/error `p` elements)
+  - [ ] If it fails, show an error message `"Error: unable to capture Pokémon. Please try again later"` (use the existing success/error `p` elements)
+  - [ ] Reset the form after a successful submission
 
 ---
 
 ## Debugging Tips:
+
 If you get stuck, debug in this order:
+
 1. Check the browser console for errors
 2. Confirm Vite dev server is running
 3. Confirm your `fetch()` URL is correct
