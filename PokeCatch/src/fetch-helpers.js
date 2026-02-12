@@ -17,3 +17,29 @@ export const getRandomPokemon = async()=>{
         return{data: null, error};
     }
 }
+export const postDiscoveredPokemon = async (formData) => {
+  try {
+    const response = await fetch(
+      "https://formspree.io/f/mojnjzyv",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(formData)
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to capture Pokémon");
+    }
+
+    const data = await response.json();
+
+    return { data, error: null };
+
+  } catch (error) {
+    return { data: null, error };
+  }
+};

@@ -5,7 +5,7 @@
 The following code logs `undefined` in the second `.then()`. Identify the bug and fix it.
 
 ```js
-fetch('https://pokeapi.co/api/v2/pokemon/pikachu')
+fetch("https://pokeapi.co/api/v2/pokemon/pikachu")
   .then((response) => {
     if (!response.ok) throw Error(`Fetch failed.`);
     const readingPromise = response.json();
@@ -16,15 +16,20 @@ fetch('https://pokeapi.co/api/v2/pokemon/pikachu')
   .catch((error) => console.error(error.message));
 ```
 
-**Your Answer:**
+**Your Answer:** The first `.then()` does not return anything just saves it in a variable so the can do
 
+```js
+return readingPromise;
+//or get rid of line 11 completely and
+return response.json();
+```
 
 ## Question 2: Development Servers and CORS
 
 A student opens their `index.html` file directly in the browser (using the `file://` protocol). Their `<script type="module">` tag and `fetch()` call both fail. Explain why, and what they should do instead.
 
 **Your Answer:**
-
+When opening `index.html` using `file:// browser` blocks the ES modules(`type="module"`) and `fetch` requests. This is because browsers enforce CORS and module security policies.They should run a development server with `npm run dev` and open the app at http://localhost:5173 modules and fetch will work correctly.
 
 ## Question 3: The `fetch` Response Object
 
@@ -36,8 +41,7 @@ const data = await response.json();
 ```
 
 **Your Answer:**
-
-
+We check `response.ok` because `fetch()` only rejects on network errors, not HTTP errors.If the server responds with:404 or 500 or 403. fetch() still resolves successfully. Without checking `response.ok`, `.catch()` would NOT run. So the above code would try to parse error pages as `JSON` and could crash. Checking `response.ok `catches HTTP failures before parsing.
 
 ## Question 4: Async/Await Conversion
 
@@ -45,7 +49,7 @@ Rewrite the following `.then()`-based code using `async`/`await` with `try`/`cat
 
 ```js
 const getJoke = () => {
-  return fetch('https://v2.jokeapi.dev/joke/Programming?type=twopart')
+  return fetch("https://v2.jokeapi.dev/joke/Programming?type=twopart")
     .then((response) => {
       if (!response.ok) throw Error(`Fetch failed. ${response.status}`);
       return response.json();
@@ -61,24 +65,41 @@ const getJoke = () => {
 
 **Your Answer:**
 
+```js
+const getJoke = async () => {
+  try {
+    const response = await fetch(
+      "https://v2.jokeapi.dev/joke/Programming?type=twopart",
+    );
 
+    if (!response.ok) {
+      throw new Error(`Fetch failed. ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    return { data, error: null };
+  } catch (error) {
+    return { data: null, error };
+  }
+};
+```
 
 ## Question 5: `event.preventDefault()` and Form Handling
 
 A student writes a form handler but the data never displays. Their code:
 
 ```js
-form.addEventListener('submit', (event) => {
+form.addEventListener("submit", (event) => {
   const name = form.elements.name.value;
-  document.querySelector('#output').textContent = name;
+  document.querySelector("#output").textContent = name;
 });
 ```
 
 What is wrong? What happens when they click submit, and how do they fix it?
 
 **Your Answer:**
-
-
+They forgot to call `event.preventDefault()` When they click submit: The page reloads immediately and the DOM update disappears. They will just have to add `event.preventDefault()` before `const name =...`.
 
 ## Question 6: Putting It All Together
 
@@ -96,4 +117,22 @@ The steps below describe how to build a form that fetches Pokemon data from `htt
 - J. Create the HTML form with a name input and output elements for displaying results
 
 **Your Answer:**
+J – Create the HTML form
 
+E – Add a `submit` event listener
+
+B – Call `event.preventDefault()`
+
+G – Extract the Pokemon name
+
+H – Send a GET request with `fetch()`
+
+C – Check `response.ok`
+
+A – Parse response with `await response.json()`
+
+D – Update the DOM
+
+I – Reset the form
+
+F – Handle errors in `catch`
